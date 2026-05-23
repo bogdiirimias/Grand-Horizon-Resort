@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT hotel (camere, personal, rezervari, curs_valutar, restaurant)>
+<!ATTLIST hotel
+    nume CDATA #REQUIRED
+    oras CDATA #REQUIRED
+    stele CDATA #REQUIRED
+>
+
+<!ELEMENT camere (camera+)>
+<!ELEMENT camera (numar, pret, suprafata, vedere)>
+<!ATTLIST camera
+    id ID #REQUIRED
+    tip (single | dubla | apartament) #REQUIRED
+    disponibila (da | nu) #REQUIRED
+>
+<!ELEMENT numar (#PCDATA)>
+<!ELEMENT pret (#PCDATA)>
+<!ELEMENT suprafata (#PCDATA)>
+<!ELEMENT vedere (#PCDATA)>
+
+<!ELEMENT personal (departament+)>
+<!ELEMENT departament (angajat+)>
+<!ATTLIST departament
+    denumire CDATA #REQUIRED
+>
+<!ELEMENT angajat (nume, prenume, functie)>
+<!ATTLIST angajat
+    id ID #REQUIRED
+>
+<!ELEMENT functie (#PCDATA)>
+
+<!ELEMENT rezervari (rezervare*)>
+<!ELEMENT rezervare (client, camera_rezervata, data_checkin, nopti)>
+<!ATTLIST rezervare
+    id ID #REQUIRED
+>
+<!ELEMENT client (nume, prenume, telefon)>
+<!ATTLIST client
+    sex (M | F) #REQUIRED
+    varsta CDATA #REQUIRED
+>
+<!ELEMENT nume (#PCDATA)>
+<!ELEMENT prenume (#PCDATA)>
+<!ELEMENT telefon (#PCDATA)>
+<!ELEMENT camera_rezervata (#PCDATA)>
+<!ELEMENT data_checkin (#PCDATA)>
+<!ELEMENT nopti (#PCDATA)>
+
+<!ELEMENT curs_valutar (moneda+)>
+<!ELEMENT moneda (#PCDATA)>
+<!ATTLIST moneda
+    cod CDATA #REQUIRED
+>
+
+<!ELEMENT restaurant (prezentare, meniu)>
+<!ELEMENT prezentare (#PCDATA)>
+<!ELEMENT meniu (preparat+)>
+<!ELEMENT preparat (denumire, pret, ingrediente)>
+<!ATTLIST preparat
+    categorie CDATA #REQUIRED
+>
+<!ELEMENT denumire (#PCDATA)>
+<!ELEMENT ingrediente (#PCDATA)>
+

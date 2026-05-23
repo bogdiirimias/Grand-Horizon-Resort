@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="hotel">
+    <xs:complexType>
+      <xs:sequence>
+        
+        <!-- Sectiunea Camere -->
+        <xs:element name="camere">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="camera" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="numar" type="xs:integer"/>
+                    <xs:element name="pret" type="xs:decimal"/>
+                    <xs:element name="suprafata" type="xs:integer"/>
+                    <xs:element name="vedere" type="xs:string"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="tip" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="single"/>
+                        <xs:enumeration value="dubla"/>
+                        <xs:enumeration value="apartament"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="disponibila" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="da"/>
+                        <xs:enumeration value="nu"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        
+        <!-- Sectiunea Personal -->
+        <xs:element name="personal">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="departament" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="angajat" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="nume" type="xs:string"/>
+                          <xs:element name="prenume" type="xs:string"/>
+                          <xs:element name="functie" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="denumire" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        
+        <!-- Sectiunea Rezervari -->
+        <xs:element name="rezervari">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="rezervare" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="client">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="nume" type="xs:string"/>
+                          <xs:element name="prenume" type="xs:string"/>
+                          <xs:element name="telefon" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="sex" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="M"/>
+                              <xs:enumeration value="F"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="varsta" type="xs:integer" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="camera_rezervata" type="xs:string"/>
+                    <xs:element name="data_checkin" type="xs:date"/>
+                    <xs:element name="nopti" type="xs:integer"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        
+        <!-- Sectiunea Curs Valutar -->
+        <xs:element name="curs_valutar">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="moneda" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:decimal">
+                      <xs:attribute name="cod" type="xs:string" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- Sectiunea Restaurant -->
+        <xs:element name="restaurant">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="prezentare" type="xs:string"/>
+              <xs:element name="meniu">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="preparat" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="denumire" type="xs:string"/>
+                          <xs:element name="pret" type="xs:decimal"/>
+                          <xs:element name="ingrediente" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="categorie" type="xs:string" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+      <xs:attribute name="nume" type="xs:string" use="required"/>
+      <xs:attribute name="oras" type="xs:string" use="required"/>
+      <xs:attribute name="stele" type="xs:integer" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
